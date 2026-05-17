@@ -1,0 +1,36 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "gdb fork: follow parent",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/multi_proc_gdb",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}",
+      "environment": [],
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "setupCommands": [
+        {
+          "text": "-enable-pretty-printing",
+          "ignoreFailures": true
+        },
+        {
+          "text": "-gdb-set follow-fork-mode parent"
+        },
+        {
+          "text": "-gdb-set detach-on-fork off"
+        },
+        {
+          "text": "-gdb-set schedule-multiple on"
+        },
+        {
+          "text": "-gdb-set print inferior-events on"
+        }
+      ],
+      "preLaunchTask": "make"
+    }
+  ]
+}

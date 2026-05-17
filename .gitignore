@@ -1,0 +1,5 @@
+multi_proc_gdb
+*.o
+*.out
+core
+core.*
