@@ -11,6 +11,7 @@ class CommandReturnBreakpoint(gdb.FinishBreakpoint):
 
     def stop(self):
         gdb.execute("set detach-on-fork off", to_string=True)
+        gdb.execute("set schedule-multiple on", to_string=True)
         return False
 
 
@@ -21,11 +22,13 @@ class CommandEntryBreakpoint(gdb.Breakpoint):
 
     def stop(self):
         gdb.execute("set detach-on-fork on", to_string=True)
+        gdb.execute("set schedule-multiple off", to_string=True)
         CommandReturnBreakpoint()
         return False
 
 
 CommandEntryBreakpoint()
 gdb.write(
-    f"[gdb] auto detach-on-fork around {WRAPPED_COMMAND_FUNCTION}() enabled\n"
+    f"[gdb] auto detach-on-fork and single-inferior scheduling around "
+    f"{WRAPPED_COMMAND_FUNCTION}() enabled\n"
 )

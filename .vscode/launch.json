@@ -2,15 +2,15 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "gdb fork: follow parent",
+      "name": "gdb: clone untraced execve",
       "type": "cppdbg",
       "request": "launch",
-      "program": "${workspaceFolder}/multi_proc_gdb",
+      "program": "${workspaceFolder}/method_clone_untraced_execve/multi_proc_gdb",
       "args": [],
       "stopAtEntry": false,
-      "cwd": "${workspaceFolder}",
+      "cwd": "${workspaceFolder}/method_clone_untraced_execve",
       "environment": [],
-      "externalConsole": false,
+      "externalConsole": true,
       "MIMode": "gdb",
       "setupCommands": [
         {
@@ -30,7 +30,112 @@
           "text": "-gdb-set print inferior-events on"
         }
       ],
-      "preLaunchTask": "make"
+      "preLaunchTask": "make: method_clone_untraced_execve"
+    },
+    {
+      "name": "gdb: init capture then detach",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/method_init_capture_then_detach/multi_proc_gdb",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}/method_init_capture_then_detach",
+      "environment": [],
+      "externalConsole": true,
+      "MIMode": "gdb",
+      "setupCommands": [
+        {
+          "text": "-enable-pretty-printing",
+          "ignoreFailures": true
+        },
+        {
+          "text": "-gdb-set non-stop off"
+        },
+        {
+          "text": "-gdb-set follow-fork-mode parent"
+        },
+        {
+          "text": "-gdb-set detach-on-fork off"
+        },
+        {
+          "text": "-gdb-set schedule-multiple on"
+        },
+        {
+          "text": "-gdb-set print inferior-events on"
+        },
+        {
+          "text": "-gdb-set breakpoint pending on"
+        }
+      ],
+      "preLaunchTask": "make: method_init_capture_then_detach"
+    },
+    {
+      "name": "gdb: setsid async system",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/method_setsid_async_system/multi_proc_gdb",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}/method_setsid_async_system",
+      "environment": [],
+      "externalConsole": true,
+      "MIMode": "gdb",
+      "setupCommands": [
+        {
+          "text": "-enable-pretty-printing",
+          "ignoreFailures": true
+        },
+        {
+          "text": "-gdb-set non-stop off"
+        },
+        {
+          "text": "-gdb-set follow-fork-mode parent"
+        },
+        {
+          "text": "-gdb-set detach-on-fork off"
+        },
+        {
+          "text": "-gdb-set schedule-multiple on"
+        },
+        {
+          "text": "-gdb-set print inferior-events on"
+        },
+        {
+          "text": "-gdb-set breakpoint pending on"
+        }
+      ],
+      "preLaunchTask": "make: method_setsid_async_system"
+    },
+    {
+      "name": "gdb: wrapper schedule multiple",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/method_wrapper_schedule_multiple/multi_proc_gdb",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}/method_wrapper_schedule_multiple",
+      "environment": [],
+      "externalConsole": true,
+      "MIMode": "gdb",
+      "setupCommands": [
+        {
+          "text": "-enable-pretty-printing",
+          "ignoreFailures": true
+        },
+        {
+          "text": "-gdb-set follow-fork-mode parent"
+        },
+        {
+          "text": "-gdb-set detach-on-fork off"
+        },
+        {
+          "text": "-gdb-set schedule-multiple on"
+        },
+        {
+          "text": "-gdb-set print inferior-events on"
+        }
+      ],
+      "preLaunchTask": "make: method_wrapper_schedule_multiple"
     }
   ]
 }

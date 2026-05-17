@@ -2,13 +2,46 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "make",
+      "label": "make: method_clone_untraced_execve",
       "type": "shell",
       "command": "make",
+      "options": {
+        "cwd": "${workspaceFolder}/method_clone_untraced_execve"
+      },
       "group": {
         "kind": "build",
         "isDefault": true
       },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "make: method_init_capture_then_detach",
+      "type": "shell",
+      "command": "make",
+      "options": {
+        "cwd": "${workspaceFolder}/method_init_capture_then_detach"
+      },
+      "group": "build",
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "make: method_setsid_async_system",
+      "type": "shell",
+      "command": "make",
+      "options": {
+        "cwd": "${workspaceFolder}/method_setsid_async_system"
+      },
+      "group": "build",
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "make: method_wrapper_schedule_multiple",
+      "type": "shell",
+      "command": "make",
+      "options": {
+        "cwd": "${workspaceFolder}/method_wrapper_schedule_multiple"
+      },
+      "group": "build",
       "problemMatcher": "$gcc"
     }
   ]

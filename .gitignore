@@ -1,5 +1,7 @@
 multi_proc_gdb
+*.exe
 *.o
 *.out
 core
 core.*
+*.rar
